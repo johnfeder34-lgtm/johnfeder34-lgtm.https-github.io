@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yahaze Velvet - Música Moderna y Sofisticada</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración de la fuente Inter y colores personalizados para el estilo Moderno/Dark Mode -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#0A0A10', // Negro Profundo
+                        'primary-accent': '#00FFFF', // Cian Eléctrico
+                        'secondary-accent': '#FF0080', // Magenta Vibrante
+                        'light-text': '#FFFFFF',
+                        'card-bg': '#1A1A22', // Fondo de Tarjeta Oscuro
+                        'muted-text': '#B3B3B3',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'modern': '0 4px 15px rgba(0, 0, 0, 0.4)',
+                        'accent-glow': '0 0 10px rgba(0, 255, 255, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos generales para un fondo oscuro moderno */
+        body {
+            background-color: #0A0A10;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+        }
+        /* Estilo para el botón moderno (efecto glow) */
+        .modern-btn {
+            background-color: '#00FFFF';
+            color: '#0A0A10';
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+        .modern-btn:hover {
+            background-color: '#FF0080';
+            color: '#FFFFFF';
+            box-shadow: 0 0 15px rgba(255, 0, 128, 0.8);
+            transform: translateY(-2px);
+        }
+        /* Estilo para el texto de acento */
+        .accent-text-cyan {
+            color: #00FFFF;
+        }
+        /* Estilo para la imagen de fondo de la sección Hero (Minimalista/Sleek) */
+        .hero-bg {
+            background-image: url('https://placehold.co/1200x800/0A0A10/00FFFF?text=Yahaze+Velvet');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4); /* Oscurecer ligeramente */
+        }
+        /* Estilo para el iFrame de Spotify (hacerlo responsive) */
+        .spotify-container {
+            position: relative;
+            width: 100%;
+            height: 380px; 
+        }
+        /* Estilo para las tarjetas de catálogo con borde sutil */
+        .release-card {
+            border: 1px solid #1A1A22;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        .release-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 255, 255, 0.1);
+        }
+        .release-card:hover .release-button {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .release-button {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- JavaScript para la funcionalidad de suscripción -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactForm = document.getElementById('contact-form');
+            const emailInput = document.getElementById('email-input');
+            const subscriptionMessage = document.getElementById('subscription-message');
+            const subscribeButton = document.getElementById('subscribe-button');
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (contactForm && subscribeButton) {
+                subscribeButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const email = emailInput.value.trim();
+
+                    if (!email) {
+                        alert('Por favor, introduce tu correo electrónico.');
+                        return;
+                    }
+
+                    if (!emailRegex.test(email)) {
+                        alert('Por favor, introduce un correo electrónico válido.');
+                        return;
+                    }
+
+                    // Simulación de envío exitoso
+                    contactForm.style.opacity = 0;
+                    setTimeout(() => {
+                        contactForm.style.display = 'none';
+                        subscriptionMessage.style.display = 'block';
+                        setTimeout(() => {
+                            subscriptionMessage.style.opacity = 1;
+                        }, 50);
+                    }, 300);
+                });
+            }
+        });
+    </script>
+
+    <!-- Menú de Navegación (Fijo/Sticky) -->
+    <header class="sticky top-0 z-50 bg-dark-bg/95 backdrop-blur-sm shadow-modern border-b border-primary-accent/30">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-primary-accent tracking-widest">YAHAZE VELVET</h1>
+            <div class="space-x-8 hidden md:flex">
+                <a href="#inicio" class="text-light-text hover:text-primary-accent transition duration-300">Inicio</a>
+                <a href="#musica" class="text-light-text hover:text-primary-accent transition duration-300">Música</a>
+                <a href="#catalogo" class="text-light-text hover:text-primary-accent transition duration-300">Catálogo</a>
+                <a href="#bio" class="text-light-text hover:text-primary-accent transition duration-300">Bio</a>
+                <a href="#visuales" class="text-light-text hover:text-primary-accent transition duration-300">YouTube</a>
+                <a href="#contacto" class="text-light-text hover:text-primary-accent transition duration-300">Contacto</a>
+            </div>
+            <!-- Botón de menú para móvil (ejemplo, no funcional) -->
+            <button class="md:hidden text-primary-accent">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 1. Sección Principal (HERO) -->
+    <section id="inicio" class="hero-bg h-[80vh] flex items-center justify-start p-8 md:p-16">
+        <div class="z-10 bg-dark-bg/60 p-6 md:p-10 rounded-xl max-w-lg border border-primary-accent/30 backdrop-blur-sm shadow-2xl shadow-primary-accent/20">
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-4 text-white tracking-wide">
+                <span class="block text-2xl md:text-3xl text-primary-accent mb-2 uppercase tracking-widest"></span>
+                <span class="block">Yahaze Velvet</span>
+            </h2>
+            <p class="text-lg md:text-xl text-muted-text mb-8 font-light max-w-xl">
+                Fusiones sónicas que definen la elegancia contemporánea. Escucha el nuevo álbum, **Dreams**.
+            </p>
+            <a href="#catalogo" class="inline-block px-8 py-3 rounded-full text-lg font-bold uppercase modern-btn">
+                Explorar el Catálogo
+            </a>
+        </div>
+    </section>
+    
+    <!-- 2. Sección de Reproductor Principal (Spotify Embed) -->
+    <section id="musica" class="py-20 bg-card-bg">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold mb-10 text-center text-primary-accent border-b-2 border-secondary-accent/50 pb-2 inline-block mx-auto">
+                REPRODUCTOR SPOTIFY
+            </h3>
+            <p class="text-center text-muted-text mb-8 max-w-2xl mx-auto">
+                Sintoniza las canciones más populares de Yahaze Velvet en SPOTIFY.
+            </p>
+            
+            <!-- Widget de Spotify para el Artista Completo (Usamos el tema oscuro: theme=0) -->
+            <div class="spotify-container shadow-2xl shadow-primary-accent/30 rounded-xl max-w-3xl mx-auto border-4 border-card-bg">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/5M4XoPIb3CP0YDpSBkS5fP?utm_source=generator&theme=0" width="100%" height="380" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+            
+            <p class="text-center mt-6">
+                 <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="text-primary-accent hover:text-secondary-accent transition duration-300 font-semibold underline">
+                    Abrir perfil completo en Spotify ?
+                </a>
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. Sección de Catálogo Completo (Múltiples Lanzamientos) -->
+    <section id="catalogo" class="py-20 bg-dark-bg">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold mb-12 text-center text-secondary-accent border-b-2 border-primary-accent/50 pb-2 inline-block mx-auto">
+                CATÁLOGO DE LANZAMIENTOS
+            </h3>
+
+            <!-- Grid de Lanzamientos (Responsive): 10 elementos -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+                <!-- 1. Dreams (Álbum) - URL PÚBLICA AGREGADA -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <img src="https://i.imgur.com/j6TpQeg.jpeg" alt="Portada del álbum Dreams por Yahaze Velvet" class="w-full h-auto rounded-lg mb-4 object-cover aspect-square border-2 border-primary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Dreams</h4>
+                    <p class="text-muted-text text-sm">Álbum | 2024</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/intl-es/track/0ueBrDIBrfMPtAkunfNGrW?si=78af8c8581a742aa" target="_blank" class="release-button px-4 py-2 bg-primary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar Álbum
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. Flowers -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <img src="https://i.imgur.com/z1aVpuo.jpeg" alt="Portada del sencillo Flowers" class="w-full h-auto rounded-lg mb-4 border-2 border-secondary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Flowers</h4>
+                    <p class="text-muted-text text-sm">Sencillo | 2024</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="release-button px-4 py-2 bg-secondary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. Freedom -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <img src="https://i.imgur.com/LYvRvM0.jpeg" alt="Portada del sencillo Freedom" class="w-full h-auto rounded-lg mb-4 border-2 border-primary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Freedom</h4>
+                    <p class="text-muted-text text-sm">Sencillo | 2023</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="release-button px-4 py-2 bg-primary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 4. Memory Loo -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <img src="https://i.imgur.com/bCBD2BK.jpeg" alt="Portada del sencillo Memory Loo" class="w-full h-auto rounded-lg mb-4 border-2 border-secondary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Memory Loo</h4>
+                    <p class="text-muted-text text-sm">Sencillo | 2023</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="release-button px-4 py-2 bg-secondary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 5. Memories (Enlace específico) -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <img src="https://i.imgur.com/YWVaBiL.jpeg" alt="Portada de la pista Memories" class="w-full h-auto rounded-lg mb-4 border-2 border-primary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Memories</h4>
+                    <p class="text-muted-text text-sm">Pista de Dreams | 2024</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <!-- ENLACE ESPECÍFICO CONFIRMADO -->
+                        <a href="https://open.spotify.com/intl-es/track/5Sy1KIHuxrisiQ7OtA8kYq?si=f1dfa0879f6e4bd3" target="_blank" class="release-button px-4 py-2 bg-primary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar Pista
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 6. Distance -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <img src="https://i.imgur.com/gVkAYXI.jpeg" alt="Portada del sencillo Distance" class="w-full h-auto rounded-lg mb-4 border-2 border-secondary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Distance</h4>
+                    <p class="text-muted-text text-sm">Sencillo | 2022</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="release-button px-4 py-2 bg-secondary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 7. Rainy Night -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <img src="https://i.imgur.com/LTGQwmi.jpeg" alt="Portada del sencillo Rainy Night" class="w-full h-auto rounded-lg mb-4 border-2 border-primary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Rainy Night</h4>
+                    <p class="text-muted-text text-sm">Sencillo | 2021</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="release-button px-4 py-2 bg-primary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 8. Starry Night -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <!-- URL DE STARRLY NIGHT -->
+                    <img src="https://i.imgur.com/cNFVWk0.jpeg" alt="Portada del sencillo Starry Night" class="w-full h-auto rounded-lg mb-4 border-2 border-secondary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Starry Night</h4>
+                    <p class="text-muted-text text-sm">Sencillo | 2020</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="release-button px-4 py-2 bg-secondary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar
+                        </a>
+                    </div>
+                </div>
+                 
+                <!-- 9. Sunset -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <!-- URL DE SUNSET -->
+                    <img src="https://i.imgur.com/0TZYJ74.jpeg" alt="Portada del sencillo Sunset" class="w-full h-auto rounded-lg mb-4 border-2 border-primary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">Sunset</h4>
+                    <p class="text-muted-text text-sm">Sencillo | 2020</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="release-button px-4 py-2 bg-primary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 10. March -->
+                <div class="bg-card-bg p-4 rounded-xl release-card relative group">
+                    <!-- URL DE MARCH -->
+                    <img src="https://i.imgur.com/aPBZ2zk.jpeg" alt="Portada del sencillo March" class="w-full h-auto rounded-lg mb-4 border-2 border-secondary-accent/50">
+                    <h4 class="text-xl font-bold text-light-text">March</h4>
+                    <p class="text-muted-text text-sm">Sencillo | 2019</p>
+                    <div class="absolute inset-0 bg-card-bg/95 flex items-center justify-center rounded-xl group-hover:opacity-100 opacity-0 transition duration-300">
+                        <a href="https://open.spotify.com/artist/5M4XoPIb3CP0YDpSBkS5fP" target="_blank" class="release-button px-4 py-2 bg-secondary-accent text-dark-bg font-bold rounded-full text-sm modern-btn">
+                            Escuchar
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <p class="text-center mt-12 text-muted-text text-lg italic">
+                La elegancia en cada sonido. Encuentra el repertorio completo en el perfil de Spotify.
+            </p>
+        </div>
+    </section>
+    
+    <!-- 4. Sección de Biografía -->
+    <section id="bio" class="py-20 bg-card-bg">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h3 class="text-4xl font-bold mb-10 text-center text-primary-accent border-b-2 border-secondary-accent/50 pb-2 inline-block mx-auto">
+                EL COMPOSITOR: YAHAZE
+            </h3>
+            <div class="bg-dark-bg p-8 rounded-xl shadow-modern border border-primary-accent/30">
+                <p class="text-lg text-light-text leading-relaxed mb-6">
+                    **Yahaze Velvet** es un artista que evoca paisajes sonoros atemporalmente, mezclando la sofisticación de la música clásica con la emoción del R&B y el pop moderno. Su trabajo se caracteriza por la **meticulosa atención al detalle armónico** y una instrumentación que a menudo incluye el piano como elemento central.
+                </p>
+                <p class="text-lg text-light-text leading-relaxed mb-6">
+                    Su formación musical rigurosa y su interés por los contrastes emocionales le han permitido crear un estilo que es tanto íntimo como grandioso. Yahaze no solo produce música, sino que compone narrativas complejas que resuenan con la elegancia y la profundidad de una sonata.
+                </p>
+                <!-- Retrato: URL PÚBLICA AGREGADA -->
+                <img src="https://i.imgur.com/8JuVGwP.jpeg" alt="Retrato artístico de Yahaze Velvet" class="mt-8 w-full rounded-lg object-cover shadow-2xl border-2 border-secondary-accent/50">
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Sección de Visuales y Multimedia -->
+    <section id="visuales" class="py-20 bg-dark-bg">
+        <div class="container mx-auto px-4">
+            <h3 class="text-4xl font-bold mb-10 text-center text-secondary-accent border-b-2 border-primary-accent/50 pb-2 inline-block mx-auto">
+                VIDEOS & MULTIMEDIA
+            </h3>
+
+            <!-- Contenedor del Botón de YouTube (Estilo Moderno) -->
+            <div class="max-w-4xl mx-auto text-center p-12 bg-card-bg rounded-xl shadow-modern border border-secondary-accent/30">
+                <p class="text-xl text-muted-text mb-6">
+                    Descubre las sesiones en vivo y los documentales detrás de escena en el canal oficial.
+                </p>
+                <!-- Botón moderno para el canal -->
+                <a href="https://www.youtube.com/channel/UCtUq-qmyGeIxYnglsERjY0g" target="_blank" class="inline-flex items-center px-8 py-4 rounded-lg text-xl font-bold uppercase modern-btn">
+                    <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.615 3.184c-3.604-.265-11.777-.265-15.381 0C.667 3.518 0 4.887 0 6.666v10.668c0 1.779.667 3.148 4.234 3.482 3.604.265 11.777.265 15.381 0 3.567-.334 4.234-1.703 4.234-3.482V6.666c0-1.779-.667-3.148-4.234-3.482zM10.745 15.703V8.297L15.428 12l-4.683 3.703z"></path></svg>
+                    IR AL CANAL DE YOUTUBE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Sección de Contacto y Suscripción -->
+    <section id="contacto" class="py-20 bg-card-bg">
+        <div class="container mx-auto px-4 max-w-2xl text-center">
+            <h3 class="text-4xl font-bold mb-4 text-primary-accent">CONTACTO & EXCLUSIVAS</h3>
+            <p class="text-xl text-muted-text mb-8">
+                Únete a la lista de correo para invitaciones a eventos y estrenos.
+            </p>
+
+            <!-- Contenedor del formulario y mensaje de éxito -->
+            <div class="relative">
+                <!-- Formulario de Suscripción -->
+                <form id="contact-form" class="flex flex-col sm:flex-row gap-4 justify-center transition-opacity duration-300">
+                    <input type="email" id="email-input" placeholder="Tu Correo Electrónico..." class="p-4 w-full sm:w-2/3 rounded-lg bg-dark-bg border border-primary-accent/50 focus:ring-secondary-accent focus:border-secondary-accent text-light-text shadow-modern" aria-label="Introduce tu email">
+                    <button type="submit" id="subscribe-button" class="p-4 w-full sm:w-1/3 rounded-lg font-bold uppercase text-dark-bg modern-btn transition duration-300">
+                        SUSCRIBIRME
+                    </button>
+                </form>
+
+                <!-- Mensaje de éxito (Inicialmente oculto) -->
+                <div id="subscription-message" class="absolute top-0 left-0 w-full p-4 rounded-lg bg-primary-accent text-dark-bg font-bold opacity-0 transition-opacity duration-500" style="display: none;">
+                    ¡Gracias por suscribirte! Revisa tu correo electrónico para las novedades exclusivas.
+                </div>
+            </div>
+            
+            <div class="mt-12 space-x-6">
+                <h4 class="text-2xl font-semibold mb-4 text-secondary-accent">Síguenos</h4>
+                <!-- Iconos de Redes Sociales -->
+                <a href="https://www.instagram.com/yahaze.velvet?igsh=cnQ0MWNrOGJyb3N1" target="_blank" class="text-3xl text-light-text hover:text-primary-accent transition duration-300" aria-label="Instagram">
+                    <svg class="inline-block w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 6H5a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3v-2"></path><path d="M18 7.5V3h-4.5M18 7.5L9 16.5"></path></svg>
+                </a>
+                <a href="https://www.youtube.com/channel/UCtUq-qmyGeIxYnglsERjY0g" target="_blank" class="text-3xl text-light-text hover:text-primary-accent transition duration-300" aria-label="YouTube">
+                    <svg class="inline-block w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21.5 6.4a2.72 2.72 0 00-1.92-1.93C18.67 4 12 4 12 4s-6.67 0-7.58.47A2.72 2.72 0 002.5 6.4v10.4c0 1.05.9 1.9 2 1.9h15c1.1 0 2-.85 2-1.9V6.4zM9 15.5v-7L15 12l-6 3.5z"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Pie de Página -->
+    <footer class="bg-dark-bg border-t border-primary-accent/30 py-8">
+        <div class="container mx-auto px-4 text-center text-muted-text text-sm">
+            <p>&copy; 2025 Yahaze Velvet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
